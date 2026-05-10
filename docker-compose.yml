@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: iam-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: iam_user
+      POSTGRES_PASSWORD: iam_password
+      POSTGRES_DB: iam_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - iam_postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: iam-engine-app
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: iam_user
+      DB_PASSWORD: iam_password
+      DB_NAME: iam_db
+    ports:
+      - "8080:8080"
+
+volumes:
+  iam_postgres_data:
