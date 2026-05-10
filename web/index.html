@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Adaptive Zero Trust IAM Engine</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Adaptive Zero Trust IAM Engine</h1>
+    <p>IAM dashboard with JWT authentication, RBAC, risk scoring, and audit logs.</p>
+
+    <div class="card">
+        <h2>Login</h2>
+        <input id="loginEmail" type="email" placeholder="Email" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div class="card">
+        <h2>Actions</h2>
+        <button onclick="getProfile()">Get Profile</button>
+        <button onclick="getAdminDashboard()">Admin Dashboard</button>
+        <button onclick="getAuditLogs()">Audit Logs</button>
+    </div>
+
+    <div class="card">
+        <h2>Risk Engine</h2>
+
+        <input id="riskUserId" type="text" placeholder="User ID" />
+        <input id="riskLocation" type="text" placeholder="Location" />
+        <input id="riskFailedAttempts" type="number" placeholder="Failed Attempts" />
+
+        <label style="display:block; margin-top:10px;">
+            <input id="riskTrustedDevice" type="checkbox" />
+            Trusted Device
+        </label>
+
+        <input id="riskResource" type="text" placeholder="Resource" />
+
+        <button onclick="evaluateRisk()">Evaluate Risk</button>
+    </div>
+    <pre id="output"></pre>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
